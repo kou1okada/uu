@@ -17,6 +17,7 @@ Commands:
                      List drivers binded to device and children
   ls-dev [DEVS ...]  List devices
   ls-driver [PATHS]  List drivers and binds
+  ls-sys             List sysfs
   lsusb [DEVS ...]   List devices with lsusb
   info [PATHS ...]   Display informations
   ls-blockdevs       List block devices
