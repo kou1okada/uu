@@ -332,6 +332,14 @@ function uu_ls_driver () #= [PATHS ...]
 
 
 
+function uu_ls_sys () #=
+#   List sysfs
+{
+  find /sys/class/scsi_host/host*/device/ -exec ls -d {} + | grep -E 'block/[^/]+$' | xargs realpath 
+}
+
+
+
 function uu_lsusb () #= [DEVS ...]
 {
   local vendor product busnum devnum
@@ -449,6 +457,7 @@ function usage_uu ()
 	                     List drivers binded to device and children
 	  ls-dev [DEVS ...]  List devices
 	  ls-driver [PATHS]  List drivers and binds
+	  ls-sys             List sysfs
 	  lsusb [DEVS ...]   List devices with lsusb
 	  info [PATHS ...]   Display informations
 	  ls-blockdevs       List block devices
